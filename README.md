@@ -1,3 +1,5 @@
+> **Repository import status: incomplete (17 November 2026).** Only this README has been committed to `main`. The documents and supporting project files linked below are part of the prepared project package but are not yet present in this GitHub repository. Do not treat the repository as a complete project checkout until those files have been uploaded.
+
 # WasteSort — Waste Sorting by Visual Classification
 
 WasteSort is an academic project proposal for classifying a photograph of a single waste item and returning a suggested waste category and bin. The project is intended to demonstrate the complete deep-learning workflow: dataset preparation, model training and evaluation, inference optimisation, API serving, and a small browser demo.
