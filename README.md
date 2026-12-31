@@ -55,6 +55,23 @@ RealWaste scores are from first-round models; v2 has not been measured on it.
 ![Detector training](docs/images/detector.png)
 ![Data split](docs/images/data.png)
 
+## Experiments
+Validation only, one seed each.
+
+| Classifier | Clean F1 | Crop F1 | Crop acc. |
+|---|---|---|---|
+| ConvNeXt-Tiny v2 (used) | 0.946 | 0.549 | 0.781 |
+| ConvNeXt V2 Tiny | 0.941 | 0.556 | 0.797 |
+| DINOv2 Small | 0.954 | 0.562 | 0.787 |
+
+| Pipeline setting | Correct bin end to end |
+|---|---|
+| Box rules, no tiling (used) | 39.8% |
+| Box rules, 2x2 tiling | 39.2% |
+| Plain NMS, no tiling | 37.5% |
+
+Sources: `reports/hf_*.log`, `reports/e2e_tiles.json`, `reports/e2e_filter.json`.
+
 ## Limitations
 - About half of the litter on validation is missed.
 - Accuracy drops sharply on a new source (RealWaste).
