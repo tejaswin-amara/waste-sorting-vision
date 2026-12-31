@@ -1,0 +1,9 @@
+{
+ "det_score": 0.4,
+ "precision": 0.5052631578947369,
+ "recall": 0.4897959183673469,
+ "f1": 0.49740932642487046,
+ "litter_items": 784,
+ "bin_accuracy_when_found": 0.8125,
+ "end_to_end_correct_bin": 0.3979591836734694
+}

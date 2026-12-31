@@ -1,0 +1,28 @@
+TACO crops: 3859 skipped: {'tiny': 85}
+[transformers] You passed `num_labels=8` which is incompatible to the `id2label` map of length `1000`.
+Loading weights:   0%|          | 0/200 [00:00<?, ?it/s]Loading weights: 100%|██████████| 200/200 [00:00<00:00, 3937.61it/s]
+[transformers] [1mConvNextV2ForImageClassification LOAD REPORT[0m from: facebook/convnextv2-tiny-22k-224
+Key               | Status   |                                                                                          
+------------------+----------+------------------------------------------------------------------------------------------
+classifier.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1000, 768]) vs model:torch.Size([8, 768])
+classifier.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([1000]) vs model:torch.Size([8])          
+
+Notes:
+- MISMATCH:	ckpt weights were loaded, but they did not match the original empty weight shapes.
+epoch 1: loss=1.0993 selection_f1=0.6882
+epoch 2: loss=0.7777 selection_f1=0.7203
+epoch 3: loss=0.6800 selection_f1=0.7308
+epoch 4: loss=0.6461 selection_f1=0.7304
+epoch 5: loss=0.5898 selection_f1=0.7305
+epoch 6: loss=0.5523 selection_f1=0.7434
+epoch 7: loss=0.5245 selection_f1=0.7519
+epoch 8: loss=0.5101 selection_f1=0.7825
+epoch 9: loss=0.4895 selection_f1=0.7530
+epoch 10: loss=0.4800 selection_f1=0.7763
+epoch 11: loss=0.4778 selection_f1=0.7951
+epoch 12: loss=0.4750 selection_f1=0.7952
+saved to /content/drive/MyDrive/wastesort/runs_hf/convnextv2_tiny_adamw
+clean {'accuracy': 0.956845223903656, 'macro_f1': 0.9411898255348206, 'macro_f1_10': 0.9411898255348206}
+  recall: {'plastic': 0.8888888955116272, 'paper': 0.9550561904907227, 'cardboard': 0.9016393423080444, 'metal': 1.0, 'glass': 0.8933333158493042, 'organic': 0.9866666793823242, 'hazardous': 0.9929577708244324, 'general': 1.0}
+taco_crop {'accuracy': 0.7967698574066162, 'macro_f1': 0.5564290285110474, 'macro_f1_10': 0.6491671800613403}
+  recall: {'plastic': 0.7452229261398315, 'paper': 0.25, 'cardboard': 0.6875, 'metal': 0.7317073345184326, 'glass': 0.42307692766189575, 'organic': None, 'hazardous': 0.0, 'general': 0.8793503642082214}

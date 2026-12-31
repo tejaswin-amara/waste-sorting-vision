@@ -1,0 +1,27 @@
+TACO crops: 3859 skipped: {'tiny': 85}
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 5756.41it/s]
+[transformers] [1mDinov2ForImageClassification LOAD REPORT[0m from: facebook/dinov2-small
+Key               | Status  | 
+------------------+---------+-
+classifier.bias   | MISSING | 
+classifier.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+epoch 1: loss=1.2744 selection_f1=0.6532
+epoch 2: loss=0.8752 selection_f1=0.7332
+epoch 3: loss=0.7753 selection_f1=0.7093
+epoch 4: loss=0.6947 selection_f1=0.7369
+epoch 5: loss=0.6365 selection_f1=0.7633
+epoch 6: loss=0.6018 selection_f1=0.7817
+epoch 7: loss=0.5623 selection_f1=0.7929
+epoch 8: loss=0.5360 selection_f1=0.7684
+epoch 9: loss=0.5179 selection_f1=0.7734
+epoch 10: loss=0.4978 selection_f1=0.8047
+epoch 11: loss=0.4901 selection_f1=0.7912
+epoch 12: loss=0.4874 selection_f1=0.7992
+saved to /content/drive/MyDrive/wastesort/runs_hf/dinov2_small_adamw
+clean {'accuracy': 0.9702380895614624, 'macro_f1': 0.9539057016372681, 'macro_f1_10': 0.9539057016372681}
+  recall: {'plastic': 0.9166666865348816, 'paper': 0.9887640476226807, 'cardboard': 0.9672130942344666, 'metal': 0.9354838728904724, 'glass': 0.9333333373069763, 'organic': 0.9933333396911621, 'hazardous': 1.0, 'general': 0.9523809552192688}
+taco_crop {'accuracy': 0.7873485684394836, 'macro_f1': 0.5619242191314697, 'macro_f1_10': 0.6555782556533813}
+  recall: {'plastic': 0.7324841022491455, 'paper': 0.25, 'cardboard': 0.8125, 'metal': 0.7439024448394775, 'glass': 0.692307710647583, 'organic': None, 'hazardous': 0.0, 'general': 0.839907169342041}

@@ -1,0 +1,6 @@
+TACO crops: 3859 skipped: {'tiny': 85}
+cached 6238 images
+cached 7652 images
+resumed after epoch 12
+saved to /content/drive/MyDrive/wastesort/runs_b64/resnet50_adamw
+peak GPU memory: 0.3 GiB

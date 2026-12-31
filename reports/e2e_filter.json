@@ -1,0 +1,14 @@
+{
+ "box_rules": {
+  "det_score": 0.4,
+  "f1": 0.49740932642487046,
+  "recall": 0.4897959183673469,
+  "end_to_end_correct_bin": 0.3979591836734694
+ },
+ "plain_nms": {
+  "det_score": 0.45,
+  "f1": 0.4972144846796657,
+  "recall": 0.45535714285714285,
+  "end_to_end_correct_bin": 0.375
+ }
+}

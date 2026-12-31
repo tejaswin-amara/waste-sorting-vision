@@ -1,0 +1,61 @@
+# DRAFT — UNTESTED
+version: 1
+hazardous:
+  recall_floor: 0.95
+  evidence_status: battery_only
+bins: [BIN_RECYCLABLE, BIN_ORGANIC, BIN_HAZARDOUS, BIN_GENERAL]
+classes:
+  - id: 0
+    name: plastic
+    bin: BIN_RECYCLABLE
+    taco: [Clear plastic bottle, Other plastic bottle, Plastic bottle cap, Disposable plastic cup,
+           Other plastic cup, Plastic lid, Spread tub, Tupperware, Other plastic container,
+           Six pack rings, Other plastic]
+    trashnet: [plastic]
+    realwaste: [Plastic]
+  - id: 1
+    name: paper
+    bin: BIN_RECYCLABLE
+    taco: [Magazine paper, Wrapping paper, Normal paper, Paper bag, Toilet tube]
+    trashnet: [paper]
+    realwaste: [Paper]
+  - id: 2
+    name: cardboard
+    bin: BIN_RECYCLABLE
+    taco: [Corrugated carton, Egg carton, Meal carton, Other carton, Drink carton]
+    trashnet: [cardboard]
+    realwaste: [Cardboard]
+  - id: 3
+    name: metal
+    bin: BIN_RECYCLABLE
+    taco: [Aluminium foil, Metal bottle cap, Drink can, Food Can, Metal lid, Pop tab, Scrap metal]
+    trashnet: [metal]
+    realwaste: [Metal]
+  - id: 4
+    name: glass
+    bin: BIN_RECYCLABLE
+    taco: [Glass bottle, Broken glass, Glass cup, Glass jar]
+    trashnet: [glass]
+    realwaste: [Glass]
+  - id: 5
+    name: organic
+    bin: BIN_ORGANIC
+    taco: [Food waste]
+    realwaste: [Food Organics, Vegetation]
+    kdkd1: [biological]
+  - id: 6
+    name: hazardous
+    bin: BIN_HAZARDOUS
+    taco: [Battery, Aerosol]   # Aerosol pending team review
+    kdkd1: [battery]
+  - id: 7
+    name: general
+    bin: BIN_GENERAL
+    taco: [Aluminium blister pack, Carded blister pack, Paper cup, Foam cup, Tissues,
+           Plastified paper bag, Pizza box, Garbage bag, Single-use carrier bag, Polypropylene bag,
+           Produce bag, Cereal bag, Bread bag, Plastic film, Crisp packet, Other plastic wrapper,
+           Retort pouch, Disposable food container, Foam food container, Plastic glooves,
+           Plastic utensils, "Rope & strings", Shoe, Squeezable tube, Plastic straw, Paper straw,
+           Styrofoam piece, Unlabeled litter, Cigarette]
+    trashnet: [trash]
+    realwaste: [Miscellaneous Trash, Textile Trash]
