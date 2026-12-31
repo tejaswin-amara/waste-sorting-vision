@@ -1,0 +1,14 @@
+TACO crops: 3859 skipped: {'tiny': 85}
+cached 6238 images
+cached 7652 images
+resumed after epoch 4
+epoch 5: loss=0.3639 val_macro_f1=0.8384
+epoch 6: loss=0.2910 val_macro_f1=0.8463
+epoch 7: loss=0.2223 val_macro_f1=0.8412
+epoch 8: loss=0.1592 val_macro_f1=0.8388
+epoch 9: loss=0.1011 val_macro_f1=0.8562
+epoch 10: loss=0.0747 val_macro_f1=0.8595
+epoch 11: loss=0.0521 val_macro_f1=0.8643
+epoch 12: loss=0.0464 val_macro_f1=0.8652
+saved to /content/drive/MyDrive/wastesort/runs_b64/swin_t_adamw
+peak GPU memory: 4.6 GiB

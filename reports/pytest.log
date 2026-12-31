@@ -1,0 +1,24 @@
+Installed 13 packages in 38ms
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /root/.cache/uv/builds-v0/.tmp7QOMfQ/bin/python
+cachedir: .pytest_cache
+rootdir: /content/wastesort
+collecting ... collected 15 items
+
+tests/test_download_taco.py::test_rotated_fallback_is_kept_undistorted PASSED [  6%]
+tests/test_no_leakage.py::test_unmapped_label_fails PASSED               [ 13%]
+tests/test_no_leakage.py::test_realwaste_label PASSED                    [ 20%]
+tests/test_no_leakage.py::test_split_is_leak_free_and_deterministic PASSED [ 26%]
+tests/test_no_leakage.py::test_near_duplicate_shares_split PASSED        [ 33%]
+tests/test_no_leakage.py::test_leak_detector_catches_planted_leak PASSED [ 40%]
+tests/test_no_leakage.py::test_ood_never_enters_training PASSED          [ 46%]
+tests/test_no_leakage.py::test_conflicting_duplicates_are_dropped PASSED [ 53%]
+tests/test_no_leakage.py::test_taco_path_traversal_rejected PASSED       [ 60%]
+tests/test_no_leakage.py::test_calibration_uses_train_only PASSED        [ 66%]
+tests/test_no_leakage.py::test_missing_and_corrupt_are_separate PASSED   [ 73%]
+tests/test_no_leakage.py::test_hidden_folders_skipped PASSED             [ 80%]
+tests/test_no_leakage.py::test_exif_rotation_applied PASSED              [ 86%]
+tests/test_no_leakage.py::test_duplicate_keeps_training_copy PASSED      [ 93%]
+tests/test_no_leakage.py::test_taxonomy_covers_taco_map PASSED           [100%]
+
+============================== 15 passed in 1.84s ==============================

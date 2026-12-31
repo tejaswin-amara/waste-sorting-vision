@@ -1,92 +1,102 @@
-> **Repository import status: incomplete (17 November 2026).** Only this README has been committed to `main`. The documents and supporting project files linked below are part of the prepared project package but are not yet present in this GitHub repository. Do not treat the repository as a complete project checkout until those files have been uploaded.
+# WasteSort: garbage separation using OpenCV
 
-# WasteSort — Waste Sorting by Visual Classification
+Detects litter in images and video, classifies each item and routes it to one of four bins.
+Course project for 25CS3112E, Deep Learning with Accelerated Computing, KL University,
+Team 9 / Section 10. **Status: research prototype, not recycling advice.**
 
-WasteSort is an academic project proposal for classifying a photograph of a single waste item and returning a suggested waste category and bin. The project is intended to demonstrate the complete deep-learning workflow: dataset preparation, model training and evaluation, inference optimisation, API serving, and a small browser demo.
-
-> **Project status: documentation and tooling scaffold.** The current repository does not yet contain the data pipeline, training/evaluation/export modules, inference API implementation, or browser demo. The only current test is a placeholder. Commands for those future components are documented as design targets, not as working features.
-
-## Project context
-
-| Field | Value |
-| :-- | :-- |
-| Course | Deep Learning with Accelerated Computing (25CS3112E) |
-| Academic year | 2026–2027 |
-| Institution | KL Deemed to be University, Hyderabad |
-| Team / section | Team 9 / Section 10 |
-| Guide | Mrs. Ch. Anitha, Assistant Professor, CS&IT |
-
-| Team member | Roll number |
-| :-- | :-- |
-| Sai Ram Pragney Murikipudi | 2520090081 |
-| Tejaswin Amara | 2520090104 |
-| Uppala Vinay Sampath | 2520090140 |
-
-## Intended scope
-
-The initial baseline uses six single-label classes: `cardboard`, `glass`, `metal`, `paper`, `plastic`, and `trash`. Organic waste is not part of the baseline taxonomy because the proposed TrashNet dataset does not provide that class. An additional class requires a separately licensed dataset, documented label mapping, adequate evaluation support, and an accepted architecture decision.
-
-The application is an educational decision-support demo. Its output is a suggestion, not authoritative recycling advice: local waste rules differ, and users must follow their municipality's guidance. Hazardous, medical, electronic, chemical, and multi-item sorting are outside the initial scope.
-
-## Repository status
-
-| Area | Current state |
-| :-- | :-- |
-| Project charter, requirements, architecture and plans | Present as design documents |
-| ADRs | ADR-0001 accepted; ADR-0002 to ADR-0006 proposed |
-| Python package | Only `src/wastesort/__init__.py` is present |
-| Tests | One placeholder test; no functional coverage yet |
-| Dataset / trained weights | Not included; no dataset has been acquired or approved in this repository |
-| DVC pipeline | Skeleton only; referenced modules and data are not present |
-| Inference API / browser UI | Contract and design only; not implemented |
-| Container stack | Draft only; Dockerfile, model repository and Prometheus config are not present |
-| Dependency lockfile | `uv.lock` has not yet been generated |
-
-## Getting started
-
-The repository is currently a scaffold, so there is no end-to-end application to run. To prepare a local development environment:
-
-```bash
-# Requires Python 3.12 and uv; see mise.toml and pyproject.toml.
-uv sync --extra dev
-uv run pytest
+```mermaid
+flowchart LR
+    A[Image or video] --> B[FCOS litter detector]
+    B --> C[Box filtering]
+    C --> D[ConvNeXt-Tiny classifier]
+    D --> E{4-bin router}
+    E --> R[Recyclable]
+    E --> O[Organic]
+    E --> H[Hazardous]
+    E --> G[General]
+    D --> T[IoU tracker and line counter]
 ```
 
-At this stage, the test command only verifies the placeholder test. It does not validate training, inference, data handling, API behaviour, or model quality. Commit the generated `uv.lock` after reviewing the resolved dependency versions.
+| Bin | Classes |
+|---|---|
+| Recyclable | plastic, paper, cardboard, metal, glass |
+| Organic | organic |
+| Hazardous | hazardous (validated on batteries only) |
+| General | general |
 
-Do not run the planned training, export, API, or Docker commands until the corresponding implementation and configuration files exist. The implementation sequence and acceptance evidence are defined in [the project plan](docs/09_PROJECT_PLAN.md).
+## Results
+All scores are on **validation** data. The test split has not been used.
 
-## Documentation
+| End to end (784 litter items) | |
+|---|---|
+| Litter found | 49.0% |
+| Box precision | 50.5% |
+| Correct bin when found | 81.2% |
+| **Correct bin end to end** | **39.8%** |
 
-| Document | Purpose |
-| :-- | :-- |
-| [00 — Project charter](docs/00_PROJECT_CHARTER.md) | Problem, scope, course mapping, roles and success criteria |
-| [01 — Requirements](docs/01_REQUIREMENTS.md) | Functional and measurable non-functional requirements |
-| [02 — Architecture](docs/02_ARCHITECTURE.md) | Current scaffold, target design, data flow and boundaries |
-| [03 — FOSS stack and licenses](docs/03_FOSS_STACK_AND_LICENSES.md) | Dependency register, license checks and dataset policy |
-| [04 — Datacard](docs/04_DATACARD.md) | Dataset provenance, composition, quality and limitations |
-| [05 — Model card](docs/05_MODEL_CARD.md) | Intended use, evaluation results and model limitations |
-| [06 — Experiment plan](docs/06_EXPERIMENT_PLAN.md) | Training, selection, optimisation and statistical protocol |
-| [07 — Test strategy](docs/07_TEST_STRATEGY.md) | Test layers, gates and release evidence |
-| [08 — Threat model](docs/08_THREAT_MODEL.md) | STRIDE risks and required controls |
-| [09 — Project plan](docs/09_PROJECT_PLAN.md) | Eight-week milestones, ownership and definition of done |
-| [10 — Runbook](docs/10_RUNBOOK.md) | Environment setup, currently available commands and future operations |
-| [11 — Web demo guidance](docs/11_WEB_DEMO_GUIDANCE.md) | Accessible, secure and performant browser-demo requirements |
-| [Architecture decisions](docs/architecture/adr/) | Accepted and proposed technical decisions |
+| Current model | Score |
+|---|---|
+| ConvNeXt-Tiny v2, clean images | accuracy 0.964, macro-F1 0.946 |
+| ConvNeXt-Tiny v2, TACO crops | accuracy 0.781, macro-F1 0.549 |
+| FCOS detector mAP50, v1 to v2 | 0.435 to 0.470 |
 
-Supporting project files include `AGENTS.md`, `openapi.yaml`, `slo.yml`, `dvc.yaml`, `configs/`, and the vendored engineering-pipeline material under `skills/`.
+### First-round classifier comparison (one seed each)
+| Model | Clean F1 | Crop F1 | Crop acc. | RealWaste F1 | ms/image (T4) | Params (M) |
+|---|---|---|---|---|---|---|
+| efficientnet_b0 | 0.939 | 0.532 | 0.756 | 0.421 | 13.1 | 4.0 |
+| resnet50 | 0.945 | 0.504 | 0.739 | 0.440 | 7.6 | 23.5 |
+| convnext_tiny | 0.945 | 0.527 | 0.781 | 0.477 | 7.3 | 27.8 |
+| swin_t | 0.948 | 0.507 | 0.755 | 0.454 | 14.5 | 27.5 |
 
-## Quality checks
+RealWaste scores are from first-round models; v2 has not been measured on it.
 
-Currently available baseline checks:
+![Full pipeline](docs/images/end_to_end.png)
+![Classifier comparison](docs/images/models.png)
+![Detector training](docs/images/detector.png)
+![Data split](docs/images/data.png)
+
+## Limitations
+- About half of the litter on validation is missed.
+- Accuracy drops sharply on a new source (RealWaste).
+- Battery and organic classification data come from a single source.
+- Hazardous and organic detection are unmeasured. Medical and e-waste are out of scope.
+
+## Run it
+Developed on Google Colab (T4, Python 3.13). Model weights are not in this repo, and the
+scripts read and write them under `/content/drive/MyDrive/wastesort`.
 
 ```bash
-uv run pytest
-python skills/pipeline/scripts/check_docs.py .
+pip install -r requirements.txt
+export PYTHONPATH=.:src
+python -m pytest tests -q
+git clone https://github.com/pedropro/TACO raw/TACO
+python -m data.download_taco raw/TACO/data
+# also place TrashNet, kdkd1 and RealWaste under raw/ (see the data card)
+python -m data.audit_and_split --trashnet raw/trashnet --taco raw/TACO/data \
+  --kdkd1 raw/kdkd1 --realwaste raw/realwaste
+python -m wastesort.train_cls --model convnext_tiny
+python -m wastesort.train_det
+python -m wastesort.eval_e2e
+python -m wastesort.pipeline photo.jpg
+python -m wastesort.video clip.mp4 --tiles 2 --scene
 ```
 
-The broader engineering-pipeline gate is intended to be enabled incrementally as its prerequisites and application modules are implemented. A passing placeholder test or documentation check must not be described as proof that the application is production-ready.
+## Course outcomes
+| CO | Topic | Status |
+|---|---|---|
+| CO1 | System trace and GPU economics | Not done |
+| CO2 | ONNX, TensorRT, Triton | Not done |
+| CO3 | AMP and checkpoints done; DDP and optimizer comparison | Partial |
+| CO4 | Architecture comparison | Done on validation, one seed |
+| CO5 | Tensor operations and profiler | Not done |
+| CO6 | Custom CUDA kernel | Not done |
 
-## Licensing
+## Docs
+[Data card](docs/04_DATACARD.md) | [Model card](docs/05_MODEL_CARD.md) |
+[ADR-0007](docs/architecture/adr/ADR-0007-two-stage-four-bin.md)
 
-The project code is licensed under MIT; see [LICENSE](LICENSE). Dataset files, pretrained weights, dependencies, container images and vendored tools retain their own terms. No dataset or third-party weight may be added until its provenance and license are recorded in [the license register](docs/03_FOSS_STACK_AND_LICENSES.md).
+## Team
+Tejaswin Amara, Sai Ram Pragney Murikipudi, Uppala Vinay Sampath.
+Guide: Mrs. Ch. Anitha.
+
+Datasets and pretrained weights keep their own terms.

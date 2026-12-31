@@ -1,0 +1,11 @@
+torch
+torchvision
+opencv-python-headless
+numpy
+Pillow
+PyYAML
+requests
+pycocotools
+matplotlib
+transformers
+pytest

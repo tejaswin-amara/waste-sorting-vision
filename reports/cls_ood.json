@@ -1,0 +1,102 @@
+{
+ "efficientnet_b0": {
+  "n": 4750,
+  "accuracy": 0.4107368290424347,
+  "macro_f1": 0.42070499062538147,
+  "recall": {
+   "plastic": 0.23018458485603333,
+   "paper": 0.41999998688697815,
+   "cardboard": 0.5239130258560181,
+   "metal": 0.5784810185432434,
+   "glass": 0.2785714268684387,
+   "organic": 0.347517728805542,
+   "hazardous": null,
+   "general": 0.5166051387786865
+  },
+  "support": {
+   "plastic": 921,
+   "paper": 500,
+   "cardboard": 460,
+   "metal": 790,
+   "glass": 420,
+   "organic": 846,
+   "hazardous": 0,
+   "general": 813
+  }
+ },
+ "resnet50": {
+  "n": 4750,
+  "accuracy": 0.42884209752082825,
+  "macro_f1": 0.4395415484905243,
+  "recall": {
+   "plastic": 0.31596091389656067,
+   "paper": 0.27000001072883606,
+   "cardboard": 0.5173913240432739,
+   "metal": 0.5848101377487183,
+   "glass": 0.3142857253551483,
+   "organic": 0.2718676030635834,
+   "hazardous": null,
+   "general": 0.6752767562866211
+  },
+  "support": {
+   "plastic": 921,
+   "paper": 500,
+   "cardboard": 460,
+   "metal": 790,
+   "glass": 420,
+   "organic": 846,
+   "hazardous": 0,
+   "general": 813
+  }
+ },
+ "convnext_tiny": {
+  "n": 4750,
+  "accuracy": 0.4627368450164795,
+  "macro_f1": 0.47658589482307434,
+  "recall": {
+   "plastic": 0.4288816452026367,
+   "paper": 0.28200000524520874,
+   "cardboard": 0.6521739363670349,
+   "metal": 0.6594936847686768,
+   "glass": 0.3857142925262451,
+   "organic": 0.3463357090950012,
+   "hazardous": null,
+   "general": 0.4747847616672516
+  },
+  "support": {
+   "plastic": 921,
+   "paper": 500,
+   "cardboard": 460,
+   "metal": 790,
+   "glass": 420,
+   "organic": 846,
+   "hazardous": 0,
+   "general": 813
+  }
+ },
+ "swin_t": {
+  "n": 4750,
+  "accuracy": 0.4442105293273926,
+  "macro_f1": 0.45394018292427063,
+  "recall": {
+   "plastic": 0.3170467019081116,
+   "paper": 0.2639999985694885,
+   "cardboard": 0.5782608985900879,
+   "metal": 0.6746835708618164,
+   "glass": 0.4047619104385376,
+   "organic": 0.35933807492256165,
+   "hazardous": null,
+   "general": 0.507995069026947
+  },
+  "support": {
+   "plastic": 921,
+   "paper": 500,
+   "cardboard": 460,
+   "metal": 790,
+   "glass": 420,
+   "organic": 846,
+   "hazardous": 0,
+   "general": 813
+  }
+ }
+}
