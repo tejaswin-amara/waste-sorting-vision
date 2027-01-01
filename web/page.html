@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>WasteSort</title>
+<style>
+body{font:16px/1.6 system-ui,sans-serif;margin:0;background:#0b1f2a;color:#e8f3f0}
+main{max-width:860px;margin:auto;padding:24px}section{background:#12303a;border-radius:14px;padding:20px;margin:18px 0}
+h1{font-size:2.4rem;margin:0}h2{margin-top:0;color:#9be15d}canvas,img{max-width:100%;border-radius:8px}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #2b525c;padding:6px;text-align:left}
+.warn{border-left:4px solid #f59e0b;padding-left:12px}a{color:#7dd3fc}
+</style></head><body><main>
+<h1>WasteSort</h1><p>Finds litter in a photo, names each item and suggests one of four bins.</p>
+<p class="warn">A student research prototype, not recycling or safety advice. It misses about half
+of the litter and must not be relied on to find hazardous waste.</p>
+<section><h2>Try it</h2><input type="file" id="file" accept="image/*">
+<p id="status">Choose a photo. The first request can take a long time while the models load.</p>
+<canvas id="view"></canvas><table id="table"></table>
+<p>Your photo is processed in memory and this app does not store it.</p></section>
+<section><h2>How it works</h2><ol>
+<li><b>Shrink:</b> your browser resizes the photo before upload.</li>
+<li><b>Detect:</b> an FCOS (ResNet-50) network boxes anything that looks like litter.</li>
+<li><b>Filter:</b> duplicate and nested boxes are removed.</li>
+<li><b>Classify:</b> a ConvNeXt-Tiny network labels each crop as one of eight classes.</li>
+<li><b>Route:</b> the class maps to Recyclable, Organic, Hazardous or General.
+Unsure, non-hazardous items go to General.</li></ol></section>
+<section><h2>Results on validation data</h2><table>
+<tr><td>Litter found</td><td>49.0%</td></tr><tr><td>Box precision</td><td>50.5%</td></tr>
+<tr><td>Right bin when found</td><td>81.2%</td></tr><tr><td><b>Right bin end to end</b></td><td><b>39.8%</b></td></tr>
+</table><p>The settings were chosen on this data, so treat these as slightly optimistic.
+The test split has not been used.</p>
+<img alt="Classifier comparison" src="https://raw.githubusercontent.com/tejaswin-amara/waste-sorting-vision/main/docs/images/models.png">
+<img alt="Data split" src="https://raw.githubusercontent.com/tejaswin-amara/waste-sorting-vision/main/docs/images/data.png"></section>
+<section><h2>Limits</h2><ul><li>Small or piled items are often missed.</li>
+<li>Photos unlike the training data are much harder.</li>
+<li>Hazardous evidence is battery-only and from a single source.</li></ul>
+<p>Course 25CS3112E, Team 9. <a href="https://github.com/tejaswin-amara/waste-sorting-vision">Source code</a></p></section>
+</main><script>
+const $=id=>document.getElementById(id), colors={Recyclable:"#22c55e",Organic:"#f59e0b",Hazardous:"#ef4444",General:"#d1d5db"};
+$("file").onchange=async()=>{
+ const file=$("file").files[0]; if(!file)return; $("table").innerHTML=""; $("status").textContent="Analysing...";
+ try{
+  const bmp=await createImageBitmap(file,{imageOrientation:"from-image"});
+  const s=Math.min(1,1600/Math.max(bmp.width,bmp.height)), c=$("view"), g=c.getContext("2d");
+  c.width=Math.round(bmp.width*s); c.height=Math.round(bmp.height*s);
+  g.fillStyle="#fff"; g.fillRect(0,0,c.width,c.height); g.drawImage(bmp,0,0,c.width,c.height);
+  const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",0.85));
+  const res=await fetch("/predict",{method:"POST",body:blob});
+  if(!res.ok)throw new Error("server returned "+res.status);
+  const {items}=await res.json();
+  g.lineWidth=Math.max(2,c.width/400); g.font="bold "+Math.max(14,c.width/45)+"px sans-serif";
+  items.forEach((it,i)=>{const [x1,y1,x2,y2]=it.box; g.strokeStyle=g.fillStyle=colors[it.bin];
+   g.strokeRect(x1,y1,x2-x1,y2-y1); g.fillText(i+1,x1+4,y1+Math.max(16,c.width/40));
+   const row=$("table").insertRow();
+   [i+1,it.name,Math.round(it.prob*100)+"%",it.bin].forEach(v=>row.insertCell().textContent=v);});
+  $("status").textContent=items.length?items.length+" item(s) found":"No litter detected. It may have been missed.";
+ }catch(e){$("status").textContent="Could not analyse: "+e.message}
+};
+</script></body></html>
