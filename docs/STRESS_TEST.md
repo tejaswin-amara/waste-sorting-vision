@@ -15,3 +15,6 @@ Run on: CPU.
 - New files in the project after uploads: none
 
 The API runs one inference at a time, so extra concurrent requests get 503 by design.
+
+## Memory follow-up
+Five rounds of 8 sequential requests (CPU): memory stayed at 769 MB, all 40 returned 200. The 660 MB growth in the full stress run has not been traced.
