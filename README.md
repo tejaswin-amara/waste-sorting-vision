@@ -172,12 +172,12 @@ The committed `reports/split_manifest.json` fixes the split. Running
 
 | CO | Topic | Status |
 | :---: | :--- | :--- |
-| CO1 | System trace and GPU economics | ⬜ Not done |
-| CO2 | ONNX, TensorRT, Triton | ⬜ Not done |
-| CO3 | AMP and checkpoints done; DDP and optimizer comparison pending | 🟨 Partial |
-| CO4 | Architecture comparison | ✅ Done on validation, one seed |
-| CO5 | Tensor operations and profiler | ⬜ Not done |
-| CO6 | Custom CUDA kernel | ⬜ Not done |
+| CO1 | System trace and GPU economics | Partial: PyTorch path measured; no Triton/TensorRT |
+| CO2 | ONNX, TensorRT, Triton | Partial: ONNX parity and FP16 done |
+| CO3 | Training and DDP | Partial: AMP and resume done; optimizer runs and DDP pending |
+| CO4 | Architecture comparison | Done on validation, one seed |
+| CO5 | Tensor operations and profiler | Partial: profiler before/after done |
+| CO6 | Custom CUDA kernel | Partial: kernel verified; Nsight pending |
 
 Course reference: [DLAC course repository](https://github.com/tejaswin-amara/KLH_CSIT_2026-27_DLAC_S10).
 
@@ -209,3 +209,6 @@ Course reference: [DLAC course repository](https://github.com/tejaswin-amara/KLH
 Datasets and pretrained weights keep their own terms. [Back to top](#wastesort)
 
 </div>
+
+## Engineering docs
+[Request trace](docs/architecture_trace.md) | [GPU economics](docs/gpu_economics.md) | [Stress test](docs/STRESS_TEST.md) | [Responsibility](docs/responsibility_spec.md) | [Plan](docs/PLAN.md)

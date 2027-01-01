@@ -16,6 +16,7 @@ from wastesort.train_cls import EVAL_TF, padded
 from wastesort.train_det import SIDE, build_model
 
 DRIVE = Path("/content/drive/MyDrive/wastesort")
+DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 THRESHOLDS = Path("configs/thresholds.json")
 
 
@@ -56,13 +57,13 @@ class Pipeline:
     def _load(model, folder):
         weights = torch.load(DRIVE / folder / "best.pt", map_location="cpu", weights_only=True)
         model.load_state_dict(weights)
-        return model.cuda().eval()
+        return model.to(DEVICE).eval()
 
     @torch.inference_mode()
     def detect(self, image):
         scale = min(1.0, SIDE / max(image.size))
         small = image.resize((round(image.width * scale), round(image.height * scale)))
-        out = self.det([to_tensor(small).cuda()])[0]
+        out = self.det([to_tensor(small).to(DEVICE)])[0]
         litter = out["labels"] == 1
         return out["boxes"][litter].float().cpu() / scale, out["scores"][litter].float().cpu()
 
@@ -95,7 +96,9 @@ class Pipeline:
         if not len(boxes):
             return []
         crops = [EVAL_TF(image.crop(padded(b, *image.size))) for b in boxes.tolist()]
-        probs = self.cls(torch.stack(crops).cuda()).softmax(1).cpu()
+        with torch.autocast(DEVICE, enabled=DEVICE == "cuda"):
+            logits = self.cls(torch.stack(crops).to(DEVICE))
+        probs = logits.float().softmax(1).cpu()
         results = []
         for box, row in zip(boxes.tolist(), probs):
             prob, index = row.max(0)
