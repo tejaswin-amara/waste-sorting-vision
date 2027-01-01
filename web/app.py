@@ -1,4 +1,4 @@
-"""WasteSort web app: explains the pipeline and runs it on an uploaded photo."""
+"""WasteSort web app on ONNX Runtime: upload a photo, get litter boxes and bins."""
 import io
 import os
 import threading
@@ -6,64 +6,73 @@ import urllib.request
 from functools import lru_cache
 from pathlib import Path
 
-import torch
+import numpy as np
+import onnxruntime as ort
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse
 from PIL import Image, ImageOps
 from starlette.concurrency import run_in_threadpool
-from torchvision import models
-from torchvision.models.detection import FCOS
-from torchvision.models.detection.backbone_utils import _resnet_fpn_extractor
-from torchvision.ops import nms
-from torchvision.ops.feature_pyramid_network import LastLevelP6P7
-from torchvision.ops.misc import FrozenBatchNorm2d
-from torchvision.transforms.functional import normalize, pil_to_tensor, resize
 
 RELEASE = "https://github.com/tejaswin-amara/waste-sorting-vision/releases/download/weights-v1/"
 WEIGHTS = Path(os.environ.get("WEIGHTS_DIR", "/tmp/weights"))
 NAMES = ["plastic", "paper", "cardboard", "metal", "glass", "organic", "hazardous", "general"]
 BINS = ["Recyclable"] * 5 + ["Organic", "Hazardous", "General"]
-MAX_BYTES, CUT = 4 * 1024 * 1024, 0.4
+MEAN = np.array([0.485, 0.456, 0.406], np.float32)
+STD = np.array([0.229, 0.224, 0.225], np.float32)
+SIZE, CUT, MAX_BYTES = 1088, 0.4, 4 * 1024 * 1024
 app = FastAPI(title="WasteSort")
 lock = threading.Lock()
 
 
-def state(name):
+@lru_cache(maxsize=2)
+def session(name):
     path = WEIGHTS / name
     if not path.exists():
         WEIGHTS.mkdir(parents=True, exist_ok=True)
         part = path.with_suffix(".part")
         urllib.request.urlretrieve(RELEASE + name, part)
         part.replace(path)
-    return torch.load(path, map_location="cpu", weights_only=True)
+    return ort.InferenceSession(str(path), providers=["CPUExecutionProvider"])
 
 
-@lru_cache(maxsize=1)
-def load_models():
-    body = models.resnet50(weights=None, norm_layer=FrozenBatchNorm2d)
-    backbone = _resnet_fpn_extractor(body, 3, returned_layers=[2, 3, 4],
-                                     extra_blocks=LastLevelP6P7(256, 256))
-    det = FCOS(backbone, num_classes=2, min_size=800, max_size=1333, score_thresh=0.05)
-    det.load_state_dict(state("detector.pt"))
-    cls = models.convnext_tiny(num_classes=len(NAMES))
-    cls.load_state_dict(state("classifier.pt"))
-    return det.eval(), cls.eval()
+def tensor(image):
+    x = (np.asarray(image, np.float32) / 255 - MEAN) / STD
+    return x.transpose(2, 0, 1)
 
 
 def keep_indices(boxes, scores, iou=0.4, inside=0.8):
-    index = nms(boxes, scores, iou)
-    b = boxes[index]
-    area = (b[:, 2:] - b[:, :2]).prod(1).clamp(min=1)
-    shared = (torch.minimum(b[:, None, 2:], b[None, :, 2:])
-              - torch.maximum(b[:, None, :2], b[None, :, :2])).clamp(min=0).prod(2)
-    big, small = area[:, None], area[None, :]
-    group = (((shared / small > inside) & (small > 0.15 * big) & (small < big)).sum(1) >= 2).tolist()
-    nested = (shared / torch.minimum(big, small) > inside).tolist()
-    kept = []
+    order = np.argsort(-scores)[:1000]
+    b = boxes[order]
+    area = np.clip(b[:, 2:] - b[:, :2], 0, None).prod(1).clip(1)
+    shared = np.clip(np.minimum(b[:, None, 2:], b[None, :, 2:])
+                     - np.maximum(b[:, None, :2], b[None, :, :2]), 0, None).prod(2)
+    overlap = shared / (area[:, None] + area[None, :] - shared)
+    unique = []
     for i in range(len(b)):
-        if not group[i] and not any(nested[i][j] for j in kept):
+        if all(overlap[i, j] <= iou for j in unique):
+            unique.append(i)
+    big, small = area[:, None], area[None, :]
+    holds = (shared / small > inside) & (small > 0.15 * big) & (small < big)
+    group = holds[:, unique].sum(1) >= 2
+    nested = shared / np.minimum(big, small) > inside
+    kept = []
+    for i in unique:
+        if not group[i] and not nested[i, kept].any():
             kept.append(i)
-    return [int(index[i]) for i in kept]
+    return order[kept]
+
+
+def detect(image):
+    scale = min(SIZE / max(image.size), 800 / min(image.size))
+    w, h = (max(1, round(v * scale)) for v in image.size)
+    canvas = np.zeros((1, 3, SIZE, SIZE), np.float32)
+    canvas[0, :, :h, :w] = tensor(image.resize((w, h), Image.Resampling.BILINEAR))
+    boxes, scores = session("detector.onnx").run(None, {"image": canvas})
+    use = scores >= CUT
+    boxes, scores = boxes[use].clip(0, [w, h, w, h]) / scale, scores[use]
+    big = (boxes[:, 2:] - boxes[:, :2]).min(1) >= 16 if len(boxes) else scores > 0
+    boxes, scores = boxes[big], scores[big]
+    return boxes[keep_indices(boxes, scores)].tolist() if len(boxes) else []
 
 
 def crop_tensor(image, box):
@@ -71,24 +80,19 @@ def crop_tensor(image, box):
     dx, dy = 0.1 * (x2 - x1), 0.1 * (y2 - y1)
     crop = image.crop((max(0, int(x1 - dx)), max(0, int(y1 - dy)),
                        min(image.width, int(x2 + dx)), min(image.height, int(y2 + dy))))
-    x = pil_to_tensor(resize(crop, [224, 224])).float() / 255
-    return normalize(x, [0.485, 0.456, 0.406], [0.229, 0.224, 0.225])
+    return tensor(crop.resize((224, 224), Image.Resampling.BILINEAR))
 
 
-@torch.inference_mode()
 def analyse(image):
-    det, cls = load_models()
-    out = det([pil_to_tensor(image).float() / 255])[0]
-    boxes, scores = out["boxes"], out["scores"]
-    use = (out["labels"] == 1) & (scores >= CUT) & ((boxes[:, 2:] - boxes[:, :2]).amin(1) >= 16)
-    boxes, scores = boxes[use], scores[use]
-    boxes = boxes[keep_indices(boxes, scores)].tolist()
+    boxes = detect(image)
     if not boxes:
         return []
-    probs = cls(torch.stack([crop_tensor(image, b) for b in boxes])).softmax(1)
+    crops = np.stack([crop_tensor(image, b) for b in boxes])
+    logits = session("classifier.onnx").run(None, {"image": crops})[0]
+    exp = np.exp(logits - logits.max(1, keepdims=True))
     items = []
-    for box, row in zip(boxes, probs):
-        prob, i = (v.item() for v in row.max(0))
+    for box, row in zip(boxes, exp / exp.sum(1, keepdims=True)):
+        i, prob = int(row.argmax()), float(row.max())
         bin_name = "General" if NAMES[i] != "hazardous" and prob < 0.5 else BINS[i]
         items.append({"box": [round(v) for v in box], "name": NAMES[i],
                       "prob": round(prob, 2), "bin": bin_name})
@@ -106,7 +110,8 @@ def infer(data):
     try:
         with lock:
             return analyse(image)
-    except Exception:
+    except Exception as error:
+        print("inference failed:", repr(error))
         raise HTTPException(503, "model unavailable, try again",
                             headers={"Retry-After": "10"}) from None
 
