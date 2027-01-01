@@ -212,3 +212,6 @@ Datasets and pretrained weights keep their own terms. [Back to top](#wastesort)
 
 ## Engineering docs
 [Request trace](docs/architecture_trace.md) | [GPU economics](docs/gpu_economics.md) | [Stress test](docs/STRESS_TEST.md) | [Responsibility](docs/responsibility_spec.md) | [Plan](docs/PLAN.md)
+
+## Website
+`web/` is a FastAPI app for Vercel (root directory `web`). It runs both models with ONNX Runtime on CPU, downloading them from the `weights-v1` release on first use. It analyses photos only, not video. Known problem: ordinary containers and bags are sometimes labelled organic.
