@@ -1,0 +1,81 @@
+{
+ "warmup": 200,
+ "load": [
+  {
+   "workers": 1,
+   "sent": 10,
+   "codes": {
+    "200": 10
+   },
+   "p50_ms": 8830,
+   "p95_ms": 9724,
+   "p99_ms": 9724,
+   "ok_per_s": 0.11
+  },
+  {
+   "workers": 2,
+   "sent": 20,
+   "codes": {
+    "200": 1,
+    "503": 19
+   },
+   "p50_ms": 7835,
+   "p95_ms": 7835,
+   "p99_ms": 7835,
+   "ok_per_s": 0.13
+  },
+  {
+   "workers": 4,
+   "sent": 20,
+   "codes": {
+    "503": 19,
+    "200": 1
+   },
+   "p50_ms": 10260,
+   "p95_ms": 10260,
+   "p99_ms": 10260,
+   "ok_per_s": 0.1
+  },
+  {
+   "workers": 8,
+   "sent": 20,
+   "codes": {
+    "503": 19,
+    "200": 1
+   },
+   "p50_ms": 9762,
+   "p95_ms": 9762,
+   "p99_ms": 9762,
+   "ok_per_s": 0.1
+  },
+  {
+   "workers": 16,
+   "sent": 20,
+   "codes": {
+    "200": 1,
+    "503": 19
+   },
+   "p50_ms": 10302,
+   "p95_ms": 10302,
+   "p99_ms": 10302,
+   "ok_per_s": 0.1
+  }
+ ],
+ "bad_files": {
+  "empty": 415,
+  "random": 415,
+  "svg": 415,
+  "truncated": 415,
+  "over_10mb": 413,
+  "too_many_pixels": 413
+ },
+ "odd_images": {
+  "1x1": 200,
+  "very_wide": 200,
+  "grayscale": 200,
+  "rgba": 200
+ },
+ "recovered": true,
+ "memory_growth_mb": 660,
+ "new_files_after_uploads": []
+}

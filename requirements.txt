@@ -9,3 +9,9 @@ pycocotools
 matplotlib
 transformers
 pytest
+fastapi
+uvicorn
+httpx
+onnx
+onnxscript
+onnxruntime

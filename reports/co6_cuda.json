@@ -1,0 +1,30 @@
+[
+ {
+  "resolution": "1920x1080",
+  "parity_max_abs_err": 7.152557373046875e-07,
+  "kernel_ms": 0.06483350006192268,
+  "torch_ms": 0.9025045000043974,
+  "opencv_resize_only_cpu_ms": 0.9581410000123469
+ },
+ {
+  "resolution": "1280x720",
+  "parity_max_abs_err": 7.152557373046875e-07,
+  "kernel_ms": 0.05769400002009206,
+  "torch_ms": 0.5478359999528948,
+  "opencv_resize_only_cpu_ms": 0.5268525000587942
+ },
+ {
+  "resolution": "480x361",
+  "parity_max_abs_err": 0.00012755393981933594,
+  "kernel_ms": 0.058603999946171825,
+  "torch_ms": 0.33244350004224543,
+  "opencv_resize_only_cpu_ms": 0.7352395000452816
+ },
+ {
+  "resolution": "4000x3000",
+  "parity_max_abs_err": 9.5367431640625e-07,
+  "kernel_ms": 0.11959049999177296,
+  "torch_ms": 4.25307799997654,
+  "opencv_resize_only_cpu_ms": 2.110437999988335
+ }
+]
