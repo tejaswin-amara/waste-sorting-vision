@@ -1,0 +1,22 @@
+{
+ "pairs": 10000,
+ "device": "CPU",
+ "loop_ms": 1604.3946019999566,
+ "vectorised_ms": 0.85619699984818,
+ "layout": {
+  "strides": [
+   12,
+   4,
+   1
+  ],
+  "swapped_strides": [
+   12,
+   1,
+   4
+  ],
+  "swapped_contiguous": false,
+  "view_fails": true,
+  "reshape_copies": true,
+  "view_shares": true
+ }
+}

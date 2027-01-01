@@ -176,7 +176,7 @@ The committed `reports/split_manifest.json` fixes the split. Running
 | CO2 | ONNX, TensorRT, Triton | Partial: ONNX parity and FP16 done |
 | CO3 | Training and DDP | Partial: AMP and resume done; optimizer runs and DDP pending |
 | CO4 | Architecture comparison | Done on validation, one seed |
-| CO5 | Tensor operations and profiler | Partial: profiler before/after done |
+| CO5 | Tensor operations and profiler | Demos, tests and profiler before/after done; faster path not adopted |
 | CO6 | Custom CUDA kernel | Partial: kernel verified; Nsight pending |
 
 Course reference: [DLAC course repository](https://github.com/tejaswin-amara/KLH_CSIT_2026-27_DLAC_S10).
