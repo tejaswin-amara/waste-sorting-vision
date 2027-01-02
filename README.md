@@ -215,3 +215,5 @@ Datasets and pretrained weights keep their own terms. [Back to top](#wastesort)
 
 ## Website
 `web/` is a FastAPI app for Vercel (root directory `web`). It runs both models with ONNX Runtime on CPU, downloading them from the `weights-v1` release on first use. It analyses photos only, not video. Known problem: ordinary containers and bags are sometimes labelled organic.
+
+The website runs an ONNX version at cut-off 0.3: 37.9% correct bin end to end on validation (47.3% found, 52.0% precision). Headline figures above are for the PyTorch pipeline.
