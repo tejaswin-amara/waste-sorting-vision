@@ -19,7 +19,7 @@ NAMES = ["plastic", "paper", "cardboard", "metal", "glass", "organic", "hazardou
 BINS = ["Recyclable"] * 5 + ["Organic", "Hazardous", "General"]
 MEAN = np.array([0.485, 0.456, 0.406], np.float32)
 STD = np.array([0.229, 0.224, 0.225], np.float32)
-SIZE, CUT, MAX_BYTES = 1088, 0.4, 4 * 1024 * 1024
+SIZE, CUT, MAX_BYTES = 1088, 0.35, 4 * 1024 * 1024
 app = FastAPI(title="WasteSort")
 lock = threading.Lock()
 
@@ -67,7 +67,7 @@ def detect(image):
     w, h = (max(1, round(v * scale)) for v in image.size)
     canvas = np.zeros((1, 3, SIZE, SIZE), np.float32)
     canvas[0, :, :h, :w] = tensor(image.resize((w, h), Image.Resampling.BILINEAR))
-    boxes, scores = session("detector.onnx").run(None, {"image": canvas})
+    boxes, scores = session("detector_v3.onnx").run(None, {"image": canvas})
     use = scores >= CUT
     boxes, scores = boxes[use].clip(0, [w, h, w, h]) / scale, scores[use]
     big = (boxes[:, 2:] - boxes[:, :2]).min(1) >= 16 if len(boxes) else scores > 0

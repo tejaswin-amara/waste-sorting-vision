@@ -9,7 +9,7 @@
 ![Course](https://img.shields.io/badge/COURSE-25CS3112E-76B900?style=for-the-badge)
 ![Team](https://img.shields.io/badge/TEAM_9-SECTION_10-172554?style=for-the-badge)
 ![Status](https://img.shields.io/badge/STATUS-RESEARCH_PROTOTYPE-0F766E?style=for-the-badge)
-![Correct bin](https://img.shields.io/badge/END_TO_END_(VAL)-39.8%25-0284C7?style=for-the-badge)
+![Correct bin](https://img.shields.io/badge/END_TO_END_(VAL)-41.8%25-0284C7?style=for-the-badge)
 
 [How it works](#how-it-works) · [Results](#results) · [Run it](#run-it) · [Limitations](#limitations) · [Course outcomes](#course-outcomes)
 
@@ -59,10 +59,10 @@ All scores are on **validation** data. The test split has not been used.
 
 | End to end (784 litter items) | Score |
 | :--- | :---: |
-| Litter found | 49.0% |
-| Box precision | 50.5% |
-| Correct bin when found | 81.2% |
-| **Correct bin end to end** | **39.8%** |
+| Litter found | 50.4% |
+| Box precision | 52.5% |
+| Correct bin when found | 83.0% |
+| **Correct bin end to end** | **41.8%** |
 
 The detection cut-off and checkpoints were chosen on this same data, so treat these as
 slightly optimistic.
@@ -71,7 +71,7 @@ slightly optimistic.
 | :--- | :--- |
 | ConvNeXt-Tiny v2, clean images | accuracy 0.964, macro-F1 0.946 |
 | ConvNeXt-Tiny v2, TACO crops | accuracy 0.781, macro-F1 0.549 |
-| FCOS detector mAP50, v1 to v2 | 0.435 to 0.470 |
+| FCOS detector mAP50, v1 to v2 | 0.435 to 0.470, then 0.495 with extra data |
 
 ![Full pipeline](docs/images/end_to_end.png)
 
