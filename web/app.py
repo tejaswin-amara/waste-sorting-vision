@@ -19,7 +19,7 @@ NAMES = ["plastic", "paper", "cardboard", "metal", "glass", "organic", "hazardou
 BINS = ["Recyclable"] * 5 + ["Organic", "Hazardous", "General"]
 MEAN = np.array([0.485, 0.456, 0.406], np.float32)
 STD = np.array([0.229, 0.224, 0.225], np.float32)
-SIZE, CUT, MAX_BYTES = 1088, 0.35, 4 * 1024 * 1024
+SIZE, CUT, MAX_BYTES = 1088, 0.3, 4 * 1024 * 1024
 app = FastAPI(title="WasteSort")
 lock = threading.Lock()
 

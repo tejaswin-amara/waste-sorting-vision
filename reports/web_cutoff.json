@@ -1,0 +1,37 @@
+[
+ {
+  "det_score": 0.35,
+  "precision": 0.6311926605504588,
+  "recall": 0.4387755102040816,
+  "bin_accuracy_when_found": 0.7877906976744186,
+  "end_to_end_correct_bin": 0.34566326530612246
+ },
+ {
+  "det_score": 0.325,
+  "precision": 0.572107765451664,
+  "recall": 0.4604591836734694,
+  "bin_accuracy_when_found": 0.7977839335180056,
+  "end_to_end_correct_bin": 0.3673469387755102
+ },
+ {
+  "det_score": 0.3,
+  "precision": 0.520336605890603,
+  "recall": 0.4732142857142857,
+  "bin_accuracy_when_found": 0.8005390835579514,
+  "end_to_end_correct_bin": 0.3788265306122449
+ },
+ {
+  "det_score": 0.275,
+  "precision": 0.4595238095238095,
+  "recall": 0.4923469387755102,
+  "bin_accuracy_when_found": 0.8031088082901554,
+  "end_to_end_correct_bin": 0.39540816326530615
+ },
+ {
+  "det_score": 0.25,
+  "precision": 0.38684719535783363,
+  "recall": 0.5102040816326531,
+  "bin_accuracy_when_found": 0.8025,
+  "end_to_end_correct_bin": 0.4094387755102041
+ }
+]
