@@ -1,0 +1,30 @@
+TACO crops: 3859 skipped: {'tiny': 85}
+extra training images: 7969
+Downloading: "https://download.pytorch.org/models/convnext_tiny-983f1562.pth" to /root/.cache/torch/hub/checkpoints/convnext_tiny-983f1562.pth
+
+  0%|          | 0.00/109M [00:00<?, ?B/s]
+ 12%|█▏        | 12.9M/109M [00:00<00:00, 134MB/s]
+ 28%|██▊       | 30.2M/109M [00:00<00:00, 162MB/s]
+ 42%|████▏     | 46.1M/109M [00:00<00:00, 164MB/s]
+ 57%|█████▋    | 61.8M/109M [00:01<00:01, 30.4MB/s]
+ 66%|██████▌   | 71.8M/109M [00:01<00:01, 35.8MB/s]
+ 81%|████████  | 88.0M/109M [00:01<00:00, 51.1MB/s]
+ 95%|█████████▍| 104M/109M [00:01<00:00, 66.9MB/s] 
+100%|██████████| 109M/109M [00:01<00:00, 60.1MB/s]
+epoch 1: loss=1.0103 selection_f1=0.7203
+epoch 2: loss=0.6923 selection_f1=0.7173
+epoch 3: loss=0.6351 selection_f1=0.7063
+epoch 4: loss=0.5904 selection_f1=0.7043
+epoch 5: loss=0.5553 selection_f1=0.7362
+epoch 6: loss=0.5343 selection_f1=0.7453
+epoch 7: loss=0.5129 selection_f1=0.7457
+epoch 8: loss=0.4942 selection_f1=0.7446
+epoch 9: loss=0.4839 selection_f1=0.7793
+epoch 10: loss=0.4799 selection_f1=0.7811
+epoch 11: loss=0.4763 selection_f1=0.7786
+epoch 12: loss=0.4744 selection_f1=0.7824
+saved to /content/drive/MyDrive/wastesort/runs_extra/convnext_tiny_adamw
+clean {'accuracy': 0.944940447807312, 'macro_f1': 0.9239025712013245, 'macro_f1_10': 0.9239025712013245}
+  recall: {'plastic': 0.8333333134651184, 'paper': 0.966292142868042, 'cardboard': 0.868852436542511, 'metal': 0.9516128897666931, 'glass': 0.9466666579246521, 'organic': 0.9733333587646484, 'hazardous': 0.98591548204422, 'general': 0.9523809552192688}
+taco_crop {'accuracy': 0.7617765665054321, 'macro_f1': 0.5494040250778198, 'macro_f1_10': 0.6409713625907898}
+  recall: {'plastic': 0.675159215927124, 'paper': 0.4166666567325592, 'cardboard': 0.625, 'metal': 0.6829268336296082, 'glass': 0.5769230723381042, 'organic': None, 'hazardous': 0.0, 'general': 0.8445475697517395}
