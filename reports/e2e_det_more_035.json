@@ -1,0 +1,16 @@
+{
+ "precision": 0.5245683930942895,
+ "recall": 0.5038265306122449,
+ "bin_accuracy_when_found": 0.830379746835443,
+ "end_to_end_correct_bin": 0.41836734693877553,
+ "det_score": 0.35,
+ "litter_items": 784,
+ "website": {
+  "precision": 0.6161790017211703,
+  "recall": 0.45663265306122447,
+  "bin_accuracy_when_found": 0.8184357541899442,
+  "end_to_end_correct_bin": 0.3737244897959184,
+  "det_score": 0.35,
+  "litter_items": 784
+ }
+}

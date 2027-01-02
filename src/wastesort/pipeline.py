@@ -46,7 +46,7 @@ def route(item, prob):
 
 
 class Pipeline:
-    def __init__(self, det="runs_det/fcos_v2", cls="runs_v2/convnext_tiny_adamw"):
+    def __init__(self, det="runs_det_more/fcos_v2", cls="runs_v2/convnext_tiny_adamw"):
         config = yaml.safe_load(Path("configs/taxonomy.yaml").read_text())
         self.classes = sorted(config["classes"], key=lambda c: c["id"])
         self.det = self._load(build_model(), det)
