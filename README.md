@@ -23,7 +23,7 @@
 
 ## Project at a glance
 
-| Detail | |
+| Detail | Detail |
 | :--- | :--- |
 | **Institution** | K L Deemed to be University |
 | **Course** | Deep Learning with Accelerated Computing (`25CS3112E`), 2026–2027 |
